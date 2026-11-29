@@ -140,3 +140,9 @@ Treat this adapter as a **reference artifact only**. Do not represent it as clea
 
 
 Artwork: SZL Orbit · © 2026 SZL Holdings / Stephen Lutar · [CC BY 4.0](https://github.com/szl-holdings/szl-brand/blob/27d12e77fc0f9f1a0e5fae8b34adf2380d51d070/kit/LICENSE).
+
+## Recovery record clarification, November 29, 2026
+
+The [reference repository at the inspected revision](https://huggingface.co/SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora/tree/25f901f93379c7813c0dc71a95661b73e0aa30df) contains a card, graphics and a recovery receipt. It contains no adapter file. Its [retained receipt](https://huggingface.co/SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora/blob/25f901f93379c7813c0dc71a95661b73e0aa30df/RESURRECTION_RECEIPT.json) identifies the separate study5 repository and is byte-identical to [study5’s receipt](https://huggingface.co/SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora-study5/blob/6cafdf8492c684e40a9c39fc581aeacde3148e1b/RESURRECTION_RECEIPT.json). The receipt cannot establish the reference adapter’s identity.
+
+The [reference publisher](https://github.com/szl-holdings/szl-typesafe-triage/blob/4782899e4264e230b03804f40c0e57eed30b9445/go_publish.ps1) maps this exact Hub ID to `out/triage-unsloth-bf16/`. The [source adapter](https://github.com/szl-holdings/szl-typesafe-triage/blob/4782899e4264e230b03804f40c0e57eed30b9445/out/triage-unsloth-bf16/adapter_model.safetensors) returned 25,587,104 bytes with SHA-256 `88f96378cf3461fed8ad94aac170d5fad418ec8cc9db23061da967fdc9520119`, matching its Git LFS pointer. Whether a historical upload to this Hub ID contained those exact bytes remains unverified. The separately indexed [study5 default](https://github.com/szl-holdings/szl-typesafe-triage/blob/4782899e4264e230b03804f40c0e57eed30b9445/evidence/five-seed-study/adapter-index.json) has a different digest. The reference artifact retains its documented contamination hold and NOT_PROMOTABLE status.
