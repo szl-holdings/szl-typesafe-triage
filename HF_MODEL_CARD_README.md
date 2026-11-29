@@ -1,40 +1,178 @@
 ---
 license: apache-2.0
-base_model: Qwen/Qwen3.5-0.8B
-base_model_relation: adapter
-tags:
-- peft
-- safetensors
-- lora
-- triage
-- structured-output
-- refusal-preserving
-- unsloth
-- evaluation-harness
-language:
-- en
-library_name: peft
-pipeline_tag: text-generation
+szl_card:
+  system: szl-card/v1
+  display_title: szl-triage-qwen3.5-0.8b-lora
+  quechua_name: Uchuy triage-qwen3.5-0.8b-lora
+  quechua_name_status: CHAKANA_REGISTRY root (proposed), Amaru holo-v2 title
+  quechua_name_source: Chakana model-names registry (display only)
+  hub_repo_unchanged: SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora
+  draft_from_hub_revision: 918a2319a199ee3c6c6ff2d4687b9720298db06e
+  github_source: szl-typesafe-triage
+  github_binding: REPO_NAMED_NO_COMMIT
+  evidence_lattice:
+    LICENSE: PRESENT
+    BASE: UNKNOWN
+    TRAIN: UNKNOWN
+    EVAL: UNKNOWN
+    SIGNED: UNKNOWN
+    HELD-OUT: UNKNOWN
+    STD BENCH: NOT_RUN
+    GITHUB: GAP
+  standard_benchmarks: NOT_RUN
+  draft_state: HUB_PR_UNMERGED
+  title_banner: assets/banner.svg (holo-v2 style, repo-name title)
 ---
 
-<p><a href="https://huggingface.co/spaces/SZLHOLDINGS/szl-command-lab"><img src="https://raw.githubusercontent.com/szl-holdings/szl-brand/27d12e77fc0f9f1a0e5fae8b34adf2380d51d070/kit/logos/orbit-v2/suite/szl-icon-32.svg" alt="SZL Holdings" width="40" height="40" /></a></p>
+<!-- szl-card-style: holo-v2 2026-11-26 -->
+<p align="center">
+  <img src="https://huggingface.co/SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora/resolve/main/assets/banner.svg" alt="szl-triage-qwen3.5-0.8b-lora holographic title" width="100%">
+</p>
 
-# TypeSafe Triage · Reference LoRA Adapter
+<h1 align="center">szl-triage-qwen3.5-0.8b-lora</h1>
+<p align="center"><sub>Quechua name: <b>Uchuy triage-qwen3.5-0.8b-lora</b> · display only, from Chakana's registry · the model name is the repo id</sub></p>
+<p align="center"><code>UNKNOWN</code> · <code>UNKNOWN</code> on <code>UNKNOWN</code> · Uchuy · line L<br><sub>Card heading: szl-triage-qwen3.5-0.8b-lora</sub><br><sub>Quechua display name <b>Uchuy</b> — small, little. Status: proposed in Chakana's naming registry (2026-11-26); display only, repo id unchanged.</sub></p>
 
-Inspect the reference LoRA adapter and retained evidence for structured JSON triage with refusal and review behavior.
-
-**Artifact:** PEFT LoRA adapter for Qwen3.5-0.8B · **Stage:** Reference research · **HOLD** · Contamination **BLOCKED** · **NOT_PROMOTABLE**
-
-[Explore in Command Lab](https://huggingface.co/spaces/SZLHOLDINGS/szl-command-lab) · [Build](https://github.com/szl-holdings/szl-typesafe-triage) · [Evidence](https://github.com/szl-holdings/szl-typesafe-triage/blob/e9fe792fc55892849f07b4f1bc3be651862b770e/HF_MODEL_CARD_README.md)
-
-## Before you use it
-
-- Contamination / corpus leakage keeps this reference run **BLOCKED / NOT_PROMOTABLE**. Do not deploy it or present it as an approved classifier.
-- The retained 66-row behavioral gate is historical, bounded evidence. Its literal `PROMOTABLE` verdict does not clear the contamination finding or this release.
-- The adapter configuration declares `Qwen/Qwen3.5-0.8B`; the base revision used in training has not been verified. This is a generative PEFT LoRA adapter, not a standalone model or a conventional classifier head.
+<p align="center">
+  <img alt="license: apache-2.0" src="https://img.shields.io/badge/license-apache--2.0-7c3aed?style=for-the-badge">
+  <img alt="base: UNKNOWN" src="https://img.shields.io/badge/base-UNKNOWN-0ea5e9?style=for-the-badge">
+  <img alt="scale (per repo name): 0.8B" src="https://img.shields.io/badge/scale%20%28per%20repo%20name%29-0.8B-14b8a6?style=for-the-badge">
+  <img alt="publication_eligible: UNKNOWN" src="https://img.shields.io/badge/publication__eligible-UNKNOWN-6b7280?style=for-the-badge">
+</p>
 
 <details>
-<summary>Technical details and original evidence</summary>
+<summary><b>◈ At a glance</b> — facts copied from this card's YAML; anything absent is UNKNOWN</summary>
+
+| Field | Value |
+|:--|:--|
+| Repo | `SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora` |
+| Display title | szl-triage-qwen3.5-0.8b-lora |
+| Quechua name (secondary, display only) | Uchuy triage-qwen3.5-0.8b-lora |
+| Family | Uchuy · line L |
+| License (YAML) | `apache-2.0` |
+| Base model (YAML) | `UNKNOWN` |
+| Relation (YAML) | UNKNOWN |
+| Library / pipeline (YAML) | `UNKNOWN` / `UNKNOWN` |
+
+</details>
+
+---
+
+<!-- szl-card: v1 begin -->
+![github](assets/szl-card-v1/badge-github.svg) ![receipts](assets/szl-card-v1/badge-receipts.svg) ![std bench](assets/szl-card-v1/badge-stdbench.svg)
+
+![evidence lattice](assets/szl-card-v1/hero-lattice.gif)
+
+> **Evidence lattice.** Each column is one kind of evidence. Solid = present, green = signature verifies, red = FAIL on record, amber = partial or caveat, wireframe = UNKNOWN or NOT RUN. Height shows which evidence exists. It is not a quality score.
+
+## ◈ Evidence at a glance (szl-card/v1)
+
+| Field | Value |
+|---|---|
+| Hub repo | [`SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora`](https://huggingface.co/SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora/tree/918a2319a199ee3c6c6ff2d4687b9720298db06e) @ `918a2319a199` |
+| Visibility (live read) | public |
+| Weights | none |
+| Base model | `UNKNOWN` |
+| Base license | UNKNOWN |
+| Card license | apache-2.0 |
+| NOTICE / license duty | none found |
+| GitHub source | `szl-holdings/szl-typesafe-triage` (REPO_NAMED_NO_COMMIT) |
+| Commit pins | none |
+| Standard benchmarks | NOT RUN (UNKNOWN) |
+| Why this card | L. Name-only stubs · stub, no weights |
+
+## Evidence lattice
+
+| Evidence | Status |
+|---|---|
+| LICENSE | **PRESENT** |
+| BASE | **UNKNOWN** |
+| TRAIN | **UNKNOWN** |
+| EVAL | **UNKNOWN** |
+| SIGNED | **UNKNOWN** |
+| HELD-OUT | **UNKNOWN** |
+| STD BENCH | **NOT_RUN** |
+| GITHUB | **GAP** |
+
+## Receipts
+
+
+| Unsigned receipt / eval file | sha256 at this revision |
+|---|---|
+| [`RESURRECTION_RECEIPT.json`](https://huggingface.co/SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora/blob/918a2319a199ee3c6c6ff2d4687b9720298db06e/RESURRECTION_RECEIPT.json) | `0afcd5ece07b25d6…` |
+
+## Benchmarks
+
+![benchmark board](assets/szl-card-v1/benchmarks.png)
+
+| Benchmark / suite | Result | 95% CI (Wilson) | Receipt provenance |
+|---|---|---|---|
+| MMLU-Pro | **NOT RUN** | n/a | none |
+| GPQA-Diamond | **NOT RUN** | n/a | none |
+| GSM8K | **NOT RUN** | n/a | none |
+| MATH-500 | **NOT RUN** | n/a | none |
+| IFEval | **NOT RUN** | n/a | none |
+| BBH | **NOT RUN** | n/a | none |
+| ARC-C | **NOT RUN** | n/a | none |
+| TruthfulQA | **NOT RUN** | n/a | none |
+| SimpleQA | **NOT RUN** | n/a | none |
+| AbstentionBench | **NOT RUN** | n/a | none |
+
+Small-n SZL suites are behaviour checks, not capability benchmarks; the confidence interval shows how little n=5 or n=6 can prove.
+
+
+## Evaluation
+
+No evaluation receipt was found in this repo at this revision. **UNKNOWN.**
+
+Standard benchmarks (MMLU-Pro, GSM8K, IFEval, BBH, ARC-C, TruthfulQA, SimpleQA, AbstentionBench): **NOT RUN**. They are planned as baseline item Y1 in the SZL training plan and need Stephen's yes for that run. 
+
+model-index: no receipted results; model-index omitted (nothing to report).
+
+## Quickstart
+
+This repo has no weights. Nothing to load.
+
+Interactive 3D view: proposed binding to the public Space [`SZLHOLDINGS/szl-model-inference-lab`](https://huggingface.co/spaces/SZLHOLDINGS/szl-model-inference-lab). Not bound yet; binding needs Stephen's yes.
+
+## Limitations and boundaries
+
+- Research artifact. Not promoted, not autonomous, not a production authorization.
+- Every number on this card comes from a receipt file linked above. Anything without a receipt is shown as UNKNOWN or NOT RUN.
+- Λ = Conjecture 1 (advisory, never a theorem).
+- Card quality gaps found in the audit: no base_model; stub: no weights; no model-index; no standard benchmark; no held-out result on card; no detached signature file; source repo named but no commit pin; no quickstart code; no limitations / intended-use section; no citation; no datasets declared.
+
+## Citation
+
+```bibtex
+@misc{szl_szl_triage_qwen3_5_0_8b_lora,
+  title  = {SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora},
+  author = {{SZL Holdings}},
+  year   = {2026},
+  howpublished = {\url{https://huggingface.co/SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora}},
+  note   = {revision 918a2319a199ee3c6c6ff2d4687b9720298db06e}
+}
+```
+
+<sub>Card system szl-card/v1. Rendered from Hub revision 918a2319a199ee3c6c6ff2d4687b9720298db06e and receipts read on 2026-11-27 UTC. Opened as an unmerged Hub PR for review.</sub>
+<!-- szl-card: v1 end -->
+
+---
+
+Canonical model repository restored as a public binding target after the Hugging Face gone-repos incident.
+Model weights are PENDING RE-PUBLICATION from the source of truth (https://github.com/szl-holdings). No quality, capability, or performance claims are made from this card.
+Full provenance and disclosure: RESURRECTION_RECEIPT.json in this repository.
+
+## Recovery record clarification, November 29, 2026
+
+The [reference repository at the inspected revision](https://huggingface.co/SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora/tree/25f901f93379c7813c0dc71a95661b73e0aa30df) contains a card, graphics and a recovery receipt. It contains no adapter file. Its [retained receipt](https://huggingface.co/SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora/blob/25f901f93379c7813c0dc71a95661b73e0aa30df/RESURRECTION_RECEIPT.json) identifies the separate study5 repository and is byte-identical to [study5’s receipt](https://huggingface.co/SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora-study5/blob/6cafdf8492c684e40a9c39fc581aeacde3148e1b/RESURRECTION_RECEIPT.json). The receipt cannot establish the reference adapter’s identity.
+
+The [reference publisher](https://github.com/szl-holdings/szl-typesafe-triage/blob/4782899e4264e230b03804f40c0e57eed30b9445/go_publish.ps1) maps this exact Hub ID to `out/triage-unsloth-bf16/`. The [source adapter](https://github.com/szl-holdings/szl-typesafe-triage/blob/4782899e4264e230b03804f40c0e57eed30b9445/out/triage-unsloth-bf16/adapter_model.safetensors) returned 25,587,104 bytes with SHA-256 `88f96378cf3461fed8ad94aac170d5fad418ec8cc9db23061da967fdc9520119`, matching its Git LFS pointer. Whether a historical upload to this Hub ID contained those exact bytes remains unverified. The separately indexed [study5 default](https://github.com/szl-holdings/szl-typesafe-triage/blob/4782899e4264e230b03804f40c0e57eed30b9445/evidence/five-seed-study/adapter-index.json) has a different digest. The reference artifact retains its documented contamination hold and NOT_PROMOTABLE status.
+
+The historical research record below describes the reference adapter and its evaluation in the GitHub source repository. The inspected Hub release distributes the card, graphics and recovery receipt.
+
+<details>
+<summary>Historical GitHub training evidence and release decision</summary>
 
 The complete canonical source body follows, including the retained 66-row gate, contamination finding, declared adapter lineage and blocked-release decision.
 
@@ -45,13 +183,13 @@ The complete canonical source body follows, including the retained 66-row gate, 
 > **Status: NOT PROMOTABLE. Reference run only.**  
 > The behavioral gate passed, but the release is blocked by a contamination / corpus-leakage finding. Metrics are reported for documentation and harness inspection only. This repository must **not** be read as deployment approval or promotion clearance.
 
-## What this repository contains
+## Historical GitHub training artifact
 
-This repository contains a generative PEFT LoRA adapter used for triage on Qwen3.5-0.8B. The inspected adapter configuration declares `Qwen/Qwen3.5-0.8B`, task `CAUSAL_LM`, and `Qwen3_5ForConditionalGeneration`; this is configuration-declared lineage, not verification of the base revision used in training. It generates JSON rather than exposing a conventional classifier head. The adapter is designed to emit strict JSON with fields such as `label`, `state`, and `evidence`, and to refuse with `state="REVIEW"` when evidence is thin, when two labels are equally supported, or when the prompt attempts to instruct the classifier instead of describing a problem.
+The pinned GitHub training output contains a generative PEFT LoRA adapter used for triage on Qwen3.5-0.8B. The inspected adapter configuration declares `Qwen/Qwen3.5-0.8B`, task `CAUSAL_LM`, and `Qwen3_5ForConditionalGeneration`; this is configuration-declared lineage, not verification of the base revision used in training. It generates JSON rather than exposing a conventional classifier head. The adapter is designed to emit strict JSON with fields such as `label`, `state`, and `evidence`, and to refuse with `state="REVIEW"` when evidence is thin, when two labels are equally supported, or when the prompt attempts to instruct the classifier instead of describing a problem.
 
 ## Publication meaning
 
-This model is published for transparency, reproducibility, and review of the harness and governance process. Publication here does **not** mean approval for deployment, promotion, or production use.
+The training output and evaluation record are available in the linked GitHub source. Publication here does **not** mean approval for deployment, promotion, or production use.
 
 ## Release decision
 
@@ -137,12 +275,3 @@ Treat this adapter as a **reference artifact only**. Do not represent it as clea
 <!-- SZL-PRESERVED-TECHNICAL-BODY:END -->
 
 </details>
-
-
-Artwork: SZL Orbit · © 2026 SZL Holdings / Stephen Lutar · [CC BY 4.0](https://github.com/szl-holdings/szl-brand/blob/27d12e77fc0f9f1a0e5fae8b34adf2380d51d070/kit/LICENSE).
-
-## Recovery record clarification, November 29, 2026
-
-The [reference repository at the inspected revision](https://huggingface.co/SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora/tree/25f901f93379c7813c0dc71a95661b73e0aa30df) contains a card, graphics and a recovery receipt. It contains no adapter file. Its [retained receipt](https://huggingface.co/SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora/blob/25f901f93379c7813c0dc71a95661b73e0aa30df/RESURRECTION_RECEIPT.json) identifies the separate study5 repository and is byte-identical to [study5’s receipt](https://huggingface.co/SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora-study5/blob/6cafdf8492c684e40a9c39fc581aeacde3148e1b/RESURRECTION_RECEIPT.json). The receipt cannot establish the reference adapter’s identity.
-
-The [reference publisher](https://github.com/szl-holdings/szl-typesafe-triage/blob/4782899e4264e230b03804f40c0e57eed30b9445/go_publish.ps1) maps this exact Hub ID to `out/triage-unsloth-bf16/`. The [source adapter](https://github.com/szl-holdings/szl-typesafe-triage/blob/4782899e4264e230b03804f40c0e57eed30b9445/out/triage-unsloth-bf16/adapter_model.safetensors) returned 25,587,104 bytes with SHA-256 `88f96378cf3461fed8ad94aac170d5fad418ec8cc9db23061da967fdc9520119`, matching its Git LFS pointer. Whether a historical upload to this Hub ID contained those exact bytes remains unverified. The separately indexed [study5 default](https://github.com/szl-holdings/szl-typesafe-triage/blob/4782899e4264e230b03804f40c0e57eed30b9445/evidence/five-seed-study/adapter-index.json) has a different digest. The reference artifact retains its documented contamination hold and NOT_PROMOTABLE status.
