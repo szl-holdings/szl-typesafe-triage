@@ -64,8 +64,8 @@ def test_qualified_source_bytes_and_complete_manifest_are_unchanged():
     assert native_assets.PROJECTION_JSON == (ROOT / "docs/native-frontend-projection.json").read_text()
     assert projection["unsigned"] is True
     expected = {
-        "TOKEN_CSS": "81f7c9baeef0b435e6e3f9d0c4e0d70e40fa17df5d1f30697f623cd3ef5f8eab",
-        "SOURCE_MANIFEST": "967a77235227f1d75852fb61873e46336e67403cbc0e7e12b141e31c83fbd93d",
+        "TOKEN_CSS": "94925165c9c80831cc67d6ea405ea468ab2aff57ef8474863b7431ca8391a57a",
+        "SOURCE_MANIFEST": "b243c96a93ab5b78e8093ae08e098ce051c8f61b6e45b90a9ebdce32fba36924",
         "ORBIT_SVG": "6e2b7d72a3af3d9602b79de41df0194ede6496a9661f057108ec224c0efc92e6",
     }
     assert {row["constant"] for row in projection["assets"]} == set(expected)
