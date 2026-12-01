@@ -66,6 +66,14 @@ def _safe_file(root: Path, relative: str) -> Path:
     return target
 
 
+def _read_bounded_binding(path: Path) -> bytes:
+    with path.open("rb") as stream:
+        raw = stream.read(MAX_BINDING_BYTES + 1)
+    if len(raw) > MAX_BINDING_BYTES:
+        raise ValueError("Source binding is too large")
+    return raw
+
+
 def verify_source_binding(binding_path: str | Path,
                           source_root: str | Path | None = None) -> dict[str, Any]:
     """Verify an exact package source set and policy, before opening any socket.
@@ -77,9 +85,7 @@ def verify_source_binding(binding_path: str | Path,
     path = Path(binding_path)
     if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_BINDING_BYTES:
         raise ValueError("Source binding must be a bounded regular file")
-    raw = path.read_bytes()
-    if len(raw) > MAX_BINDING_BYTES:
-        raise ValueError("Source binding is too large")
+    raw = _read_bounded_binding(path)
     value = local._decode_json(raw)
     if (not isinstance(value, dict)
             or set(value) != {"schema", "github_repository", "github_commit", "source_files"}
@@ -108,7 +114,7 @@ def verify_source_binding(binding_path: str | Path,
     for relative, target in declared.items():
         if local._sha(target.read_bytes()) != files[relative]:
             raise ValueError("Source binding byte mismatch")
-    if path.read_bytes() != raw:
+    if _read_bounded_binding(path) != raw:
         raise ValueError("Source binding changed during verification")
     return {"schema": BINDING_SCHEMA, "github_repository": GITHUB_REPOSITORY,
             "github_commit": value["github_commit"],
