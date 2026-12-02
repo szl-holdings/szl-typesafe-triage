@@ -401,3 +401,45 @@ def test_local_default_remains_loopback():
         assert "source_binding" not in runtime.identity
     finally:
         runtime.server_close()
+
+
+def test_binding_reads_remain_bounded(binding, monkeypatch):
+    original = Path.open
+    sizes = []
+
+    class ObservedReader:
+        def __init__(self, stream):
+            self.stream = stream
+
+        def __enter__(self):
+            self.stream.__enter__()
+            return self
+
+        def __exit__(self, *args):
+            return self.stream.__exit__(*args)
+
+        def read(self, size=-1):
+            sizes.append(size)
+            return self.stream.read(size)
+
+    def observed_open(path, *args, **kwargs):
+        stream = original(path, *args, **kwargs)
+        return ObservedReader(stream) if path == binding else stream
+
+    monkeypatch.setattr(Path, "open", observed_open)
+    assert public.verify_source_binding(binding)["verified"] is True
+    assert sizes == [public.MAX_BINDING_BYTES + 1] * 2
+
+
+def test_binding_growth_after_stat_is_rejected(binding, monkeypatch):
+    original = Path.open
+
+    def growing_open(path, *args, **kwargs):
+        if path == binding:
+            import io
+            return io.BytesIO(b"x" * (public.MAX_BINDING_BYTES + 1))
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", growing_open)
+    with pytest.raises(ValueError, match="too large"):
+        public.verify_source_binding(binding)
