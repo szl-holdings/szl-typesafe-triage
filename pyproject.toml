@@ -36,6 +36,8 @@ Homepage = "https://github.com/szl-holdings/szl-typesafe-triage"
 Source = "https://github.com/szl-holdings/szl-typesafe-triage"
 Issues = "https://github.com/szl-holdings/szl-typesafe-triage/issues"
 Changelog = "https://github.com/szl-holdings/szl-typesafe-triage/releases"
+"Hugging Face" = "https://huggingface.co/SZLHOLDINGS"
+
 
 [project.scripts]
 szl-triage = "szl_triage.cli:main"
