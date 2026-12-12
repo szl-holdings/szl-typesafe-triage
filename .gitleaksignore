@@ -1,0 +1,25 @@
+# .gitleaksignore - false-positive baseline for szl-typesafe-triage (EXEC13C, 2026-12-12)
+# All 15 findings are rule "generic-api-key" tripping on CSS design-token data and
+# provenance sha256 hashes (token_source_commit / TOKEN_CSS / TOKENS_SOURCE /
+# szl-tokens.css assets), NOT credentials. Verified read-only by seat EXEC13C:
+# pinned gitleaks v8.21.2, --redact, full 287-commit history scan reproduced the
+# CI failure (15 leaks); flagged line content inspected (design tokens + sha256
+# provenance strings); test_secret_redaction.py L25 is the repo's own synthetic
+# fixture. This file ignores ONLY these fingerprints: any NEW finding still
+# fails CI (fail-closed). Regenerate with the pinned workflow if files move,
+# because fingerprints are commit:file:rule:line.
+d7afdd5646f0ae6ae5e39f677040aaf68d061856:docs/native-frontend-projection.json:generic-api-key:6
+d7afdd5646f0ae6ae5e39f677040aaf68d061856:tests/test_native_presentation.py:generic-api-key:67
+d7afdd5646f0ae6ae5e39f677040aaf68d061856:src/szl_triage/native_assets.py:generic-api-key:9
+d7afdd5646f0ae6ae5e39f677040aaf68d061856:src/szl_triage/native_assets.py:generic-api-key:13
+ab8a54fe5a76a8f5d1c0fb5e76da92910d865263:docs/native-frontend-projection.json:generic-api-key:6
+ab8a54fe5a76a8f5d1c0fb5e76da92910d865263:scripts/project_native_frontend.py:generic-api-key:20
+ab8a54fe5a76a8f5d1c0fb5e76da92910d865263:tests/test_native_presentation.py:generic-api-key:67
+ab8a54fe5a76a8f5d1c0fb5e76da92910d865263:src/szl_triage/native_assets.py:generic-api-key:9
+ab8a54fe5a76a8f5d1c0fb5e76da92910d865263:src/szl_triage/native_assets.py:generic-api-key:13
+c3086f21c120ad10f13df71d0409fac5a7ebf29f:docs/native-frontend-projection.json:generic-api-key:6
+c3086f21c120ad10f13df71d0409fac5a7ebf29f:scripts/project_native_frontend.py:generic-api-key:20
+c3086f21c120ad10f13df71d0409fac5a7ebf29f:tests/test_native_presentation.py:generic-api-key:67
+c3086f21c120ad10f13df71d0409fac5a7ebf29f:src/szl_triage/native_assets.py:generic-api-key:9
+c3086f21c120ad10f13df71d0409fac5a7ebf29f:src/szl_triage/native_assets.py:generic-api-key:13
+6257e848d9ef4f99e1814c47382c057f971aa560:tests/test_secret_redaction.py:generic-api-key:25
