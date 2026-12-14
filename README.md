@@ -23,6 +23,10 @@ of this repository is the measurement discipline: 16 retractions recorded in an
 append-only ledger, a phrasing guard that mirrors the estate's CI rule, and a leakage gate that refuses rather than
 advises. Release is **BLOCKED at 11/12**.
 
+## Scope and data boundary
+
+The clinical scope and data boundary are UNKNOWN. The excerpt does not establish that the repository is non-clinical or synthetic-only, and it does not state whether patient data or PHI are accepted. The recorded corpus leakage verdict is REFUSED (`out/leakage_gate.json`).
+
 ## Measured, not asserted
 
 | Property | Value | Receipt |
@@ -56,6 +60,14 @@ Apache-2.0. Copyright 2026 SZL Holdings.
 ## Install and verify
 
 The published package has no runtime dependencies and needs Python 3.10 or newer:
+
+## What this is NOT
+
+- A meaning-based triage engine: the engine matches vocabulary and does not yet perform triage by meaning.
+- A promotable release: release is BLOCKED at 11/12, and `verify_release_receipts.py` prints `PROMOTION: NOT_PROMOTABLE`.
+- A comparative result: no winner, beaten baseline, or comparison against another system is claimed.
+- Kernel verification: no kernel verification is performed; Lean symbols are bound by name only.
+- An SLSA L2-verified or L3 system: SLSA L1 is stated as honest and L2 as roadmap, with no federal or hardened-image accreditation.
 
 ```bash
 python -m pip install szl-triage
