@@ -54,7 +54,7 @@ readme = [
  "", "## What is not claimed", "",
  "- No winner, no baseline beaten, no comparison against any other system.",
  "- No kernel verification is performed here; Lean symbols are bound by name only (`out/lean_binding.json`).",
- "- Lambda is cited as Conjecture 1 and disproved as stated; conditional Theorem U is the proved result.",
+ "- Lambda is cited as Conjecture 1, machine-checked false as stated (statement-only); conditional Theorem U is the proved result.",
  "- No locked-formula count is asserted; the estate's own sources disagree (`out/phrasing_guard.json`).",
  "- SLSA L1 honest, L2 roadmap. Not L2-verified, not L3, and no federal or hardened-image accreditation.",
  "", "## Audits in this repository", "",
