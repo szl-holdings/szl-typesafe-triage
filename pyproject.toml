@@ -7,7 +7,7 @@ name = "szl-triage"
 dynamic = ["version"]
 description = "Governed, evidence-bound triage: a language model may extend reach but never hold authority."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Stephen Lutar", email = "stephenlutar2@users.noreply.github.com" }]
@@ -15,7 +15,6 @@ keywords = ["triage", "governance", "evidence", "receipts", "pre-registration", 
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -54,12 +53,17 @@ szl_decide = ["spec/*.json", "plans/*.json"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 strict = true
 files = ["src"]
 
 [tool.szl.release]
 import_names = ["szl_decide", "szl_triage"] # wheel top-level import names; the release gate fails if the built wheel differs
+
+[dependency-groups]
+dev = [
+    "filelock>=4.3.0",
+]

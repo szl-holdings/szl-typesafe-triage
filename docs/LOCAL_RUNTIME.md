@@ -1,7 +1,7 @@
 # Run the local triage service
 
 The installed package includes its default policy. Both commands work outside
-the repository and need only Python 3.10 or newer; the deterministic runtime
+the repository and need only Python 3.11 or newer; the deterministic runtime
 does not import a model framework or download weights. The package is
 published on PyPI as `szl-triage` and has no runtime dependencies; from a
 checkout, `python -m pip install -e .` installs the same command.

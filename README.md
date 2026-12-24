@@ -59,7 +59,7 @@ Apache-2.0. Copyright 2026 SZL Holdings.
 
 ## Install and verify
 
-The published package has no runtime dependencies and needs Python 3.10 or newer:
+The published package has no runtime dependencies and needs Python 3.11 or newer:
 
 ## What this is NOT
 
